@@ -1,0 +1,371 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   RSS — Real-Time Broker Risk & Surveillance System
+   Global Styles — Professional Dark Theme
+   ========================================================================== */
+
+/* --- Base resets --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "tnum" 1, "kern" 1; /* tabular numerals for financial data */
+}
+
+body {
+  @apply bg-surface-900 text-surface-200 font-sans text-base;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* --- Scrollbars (webkit) — thin, dark --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-surface-600 rounded;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-surface-500;
+}
+
+/* --- Selection --- */
+::selection {
+  background-color: rgba(45, 91, 227, 0.35);
+  color: #e6edf3;
+}
+
+/* ==========================================================================
+   Layout Components
+   ========================================================================== */
+
+/* Sidebar */
+.sidebar {
+  @apply fixed left-0 top-0 h-screen bg-surface-800 border-r border-surface-600;
+  width: 220px;
+  z-index: 50;
+}
+
+/* Main content */
+.main-content {
+  margin-left: 220px;
+  @apply min-h-screen flex flex-col;
+}
+
+/* Topbar */
+.topbar {
+  @apply sticky top-0 z-40 bg-surface-800 border-b border-surface-600;
+  height: 44px;
+}
+
+/* Page content area */
+.page-content {
+  @apply flex-1 p-4;
+}
+
+/* ==========================================================================
+   Panel / Card Components
+   ========================================================================== */
+
+.panel {
+  @apply bg-surface-800 border border-surface-600 rounded shadow-panel;
+}
+
+.panel-header {
+  @apply flex items-center justify-between px-4 py-2.5 border-b border-surface-600;
+}
+
+.panel-title {
+  @apply text-sm font-medium text-surface-100 tracking-tight;
+}
+
+.panel-body {
+  @apply p-4;
+}
+
+/* ==========================================================================
+   Data Tables — Bloomberg-style compact tables
+   ========================================================================== */
+
+.data-table {
+  @apply w-full border-collapse text-sm;
+}
+
+.data-table thead tr {
+  @apply border-b border-surface-600;
+}
+
+.data-table thead th {
+  @apply px-3 py-2 text-left text-2xs font-semibold text-surface-400 uppercase tracking-widest select-none;
+  white-space: nowrap;
+}
+
+.data-table thead th.sortable {
+  @apply cursor-pointer hover:text-surface-200 transition-colors;
+}
+
+.data-table tbody tr {
+  @apply border-b border-surface-700 transition-colors;
+}
+
+.data-table tbody tr:hover {
+  @apply bg-surface-700;
+}
+
+.data-table tbody td {
+  @apply px-3 py-2 text-sm text-surface-200;
+  white-space: nowrap;
+}
+
+.data-table tbody td.mono {
+  @apply font-mono text-xs;
+}
+
+/* Pinned/sticky first column */
+.data-table .col-pinned {
+  @apply sticky left-0 bg-surface-800 z-10;
+}
+.data-table tr:hover .col-pinned {
+  @apply bg-surface-700;
+}
+
+/* ==========================================================================
+   Status Badges
+   ========================================================================== */
+
+.badge {
+  @apply inline-flex items-center px-1.5 py-0.5 rounded text-2xs font-semibold uppercase tracking-wide;
+}
+
+.badge-critical {
+  @apply bg-danger/15 text-danger border border-danger/30;
+}
+
+.badge-medium {
+  @apply bg-warning/15 text-warning border border-warning/30;
+}
+
+.badge-low {
+  @apply bg-success/15 text-success border border-success/30;
+}
+
+.badge-info {
+  @apply bg-primary/15 text-primary border border-primary/30;
+}
+
+.badge-neutral {
+  @apply bg-surface-600/50 text-surface-300 border border-surface-600;
+}
+
+/* ==========================================================================
+   Live Indicator (blinking dot)
+   ========================================================================== */
+
+.live-dot {
+  @apply inline-block w-1.5 h-1.5 rounded-full bg-success;
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+.live-dot-critical {
+  @apply inline-block w-1.5 h-1.5 rounded-full bg-danger;
+  animation: blink 0.8s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+/* ==========================================================================
+   Metric Cards (top-row KPI widgets)
+   ========================================================================== */
+
+.metric-card {
+  @apply bg-surface-800 border border-surface-600 rounded p-4;
+}
+
+.metric-value {
+  @apply text-2xl font-semibold text-surface-100 font-mono tabular-nums;
+  letter-spacing: -0.5px;
+}
+
+.metric-label {
+  @apply text-2xs font-medium text-surface-400 uppercase tracking-wider mt-0.5;
+}
+
+.metric-delta-positive {
+  @apply text-success text-xs font-medium font-mono;
+}
+
+.metric-delta-negative {
+  @apply text-danger text-xs font-medium font-mono;
+}
+
+/* ==========================================================================
+   Form Elements
+   ========================================================================== */
+
+.form-input {
+  @apply w-full bg-surface-700 border border-surface-600 rounded px-3 py-2
+         text-sm text-surface-100 placeholder-surface-500
+         focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30
+         transition-colors;
+}
+
+.form-input:hover:not(:focus) {
+  @apply border-surface-500;
+}
+
+.form-label {
+  @apply block text-xs font-medium text-surface-300 mb-1;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-1.5 px-3 py-1.5
+         text-xs font-medium rounded border transition-all duration-150
+         focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-offset-surface-900
+         disabled:opacity-40 disabled:cursor-not-allowed select-none;
+}
+
+.btn-primary {
+  @apply btn bg-primary border-primary text-white hover:bg-primary-hover focus:ring-primary;
+}
+
+.btn-secondary {
+  @apply btn bg-surface-700 border-surface-600 text-surface-200
+         hover:bg-surface-600 hover:border-surface-500 focus:ring-surface-500;
+}
+
+.btn-danger {
+  @apply btn bg-danger/10 border-danger/30 text-danger
+         hover:bg-danger/20 focus:ring-danger;
+}
+
+.btn-ghost {
+  @apply btn bg-transparent border-transparent text-surface-400
+         hover:bg-surface-700 hover:text-surface-200 focus:ring-surface-500;
+}
+
+/* ==========================================================================
+   Alert Feed Items
+   ========================================================================== */
+
+.alert-item {
+  @apply flex gap-3 px-4 py-3 border-b border-surface-700 hover:bg-surface-700/50 transition-colors cursor-pointer;
+}
+
+.alert-item-critical {
+  @apply border-l-2 border-l-danger bg-danger/5;
+}
+
+.alert-item-medium {
+  @apply border-l-2 border-l-warning bg-warning/5;
+}
+
+.alert-item-low {
+  @apply border-l-2 border-l-success bg-success/5;
+}
+
+/* ==========================================================================
+   Risk Score Bar
+   ========================================================================== */
+
+.risk-bar {
+  @apply relative h-1.5 rounded-full overflow-hidden bg-surface-700;
+}
+
+.risk-bar-fill {
+  @apply h-full rounded-full transition-all duration-500;
+}
+
+/* ==========================================================================
+   Status Indicator for Infrastructure
+   ========================================================================== */
+
+.infra-status-dot {
+  @apply w-2 h-2 rounded-full flex-shrink-0;
+}
+
+.infra-status-healthy { @apply bg-success; }
+.infra-status-degraded { @apply bg-warning; }
+.infra-status-critical { @apply bg-danger animate-pulse; }
+.infra-status-offline { @apply bg-surface-500; }
+
+/* ==========================================================================
+   Navigation Sidebar Items
+   ========================================================================== */
+
+.nav-item {
+  @apply flex items-center gap-2.5 px-3 py-2 text-sm text-surface-400
+         rounded-sm transition-all duration-100 cursor-pointer select-none;
+}
+
+.nav-item:hover {
+  @apply bg-surface-700 text-surface-200;
+}
+
+.nav-item.active {
+  @apply bg-primary/15 text-primary font-medium;
+}
+
+.nav-section-label {
+  @apply px-3 pt-4 pb-1 text-2xs font-semibold text-surface-500 uppercase tracking-widest;
+}
+
+/* ==========================================================================
+   Charts — Recharts overrides for dark theme
+   ========================================================================== */
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: #30363d !important;
+}
+
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background-color: #161b22 !important;
+  border-color: #30363d !important;
+  color: #e6edf3 !important;
+  font-size: 12px !important;
+  border-radius: 4px !important;
+}
+
+.recharts-legend-wrapper {
+  font-size: 11px !important;
+}
+
+/* ==========================================================================
+   Utility classes
+   ========================================================================== */
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.text-mono { @apply font-mono; }
+
+/* Positive / negative P&L coloring */
+.pnl-positive { @apply text-success font-mono tabular-nums; }
+.pnl-negative { @apply text-danger font-mono tabular-nums; }
+.pnl-zero { @apply text-surface-400 font-mono tabular-nums; }
+
+/* Divider */
+.divider { @apply border-t border-surface-600; }
+
+/* Status pill variants */
+.status-open     { @apply badge badge-info; }
+.status-acked    { @apply badge badge-neutral; }
+.status-resolved { @apply badge badge-low; }
+.status-escalated { @apply badge badge-critical; }
+
+/* Animate table rows appearing */
+.table-row-enter {
+  animation: fadeIn 0.2s ease-out;
+}

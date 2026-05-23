@@ -1,0 +1,54 @@
+global:
+  scrape_interval:     15s # Set the scrape interval to every 15 seconds. Default is every 1 minute.
+  evaluation_interval: 15s # Evaluate rules every 15 seconds. The default is every 1 minute.
+  scrape_timeout:      10s
+
+# Alertmanager configuration
+alerting:
+  alertmanagers:
+  - static_configs:
+    - targets:
+      # - alertmanager:9093
+
+# Load rules once and periodically evaluate them according to the global 'evaluation_interval'.
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+# A scrape configuration containing exactly one endpoint to scrape:
+# Here it's Prometheus itself.
+scrape_configs:
+  # The job name is added as a label `job=<job_name>` to any timeseries scraped from this config.
+  - job_name: 'prometheus'
+    static_configs:
+    - targets: ['localhost:9090']
+
+  - job_name: 'auth-service'
+    metrics_path: '/metrics'
+    static_configs:
+    - targets: ['auth-service:8001']
+
+  - job_name: 'risk-engine-service'
+    metrics_path: '/metrics'
+    static_configs:
+    - targets: ['risk-engine-service:8002']
+
+  - job_name: 'surveillance-service'
+    metrics_path: '/metrics'
+    static_configs:
+    - targets: ['surveillance-service:8003']
+
+  - job_name: 'alert-service'
+    metrics_path: '/metrics'
+    static_configs:
+    - targets: ['alert-service:8004']
+
+  - job_name: 'audit-service'
+    metrics_path: '/metrics'
+    static_configs:
+    - targets: ['audit-service:8005']
+
+  - job_name: 'monitoring-service'
+    metrics_path: '/metrics'
+    static_configs:
+    - targets: ['monitoring-service:8006']
